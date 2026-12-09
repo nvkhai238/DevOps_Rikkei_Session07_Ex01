@@ -15,4 +15,9 @@ jobs:
           java-version: 17
           distribution: temurin
       - name: Build with Gradle
-        run: ./gradlew bootJar
+        # The checkout keeps git's file mode; a gradlew committed from Windows has no exec bit
+        run: |
+          chmod +x ./gradlew
+          ./gradlew bootJar
+      - name: Show built jar
+        run: ls -l build/libs
