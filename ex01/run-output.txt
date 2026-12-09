@@ -1,0 +1,57 @@
+== GitHub Actions run list
+completed	success	Make gradlew executable before the build	Cart Service CI	main	push	48426217101	34s	2026-12-09T23:01:01Z
+completed	failure	Commit gradlew without exec bit, as from a Windows checkout	Cart Service CI	main	push	48426044982	11s	2026-12-09T23:00:04Z
+completed	success	Run Gradle from the cart-service folder	Cart Service CI	main	push	48425849104	40s	2026-12-09T22:58:52Z
+completed	failure	Fix job indentation in ci.yml	Cart Service CI	main	push	48425680157	17s	2026-12-09T22:57:49Z
+completed	failure	DevOps_Rikkei_Session07_Ex01	Cart Service CI	main	push	48425531071	0s	2026-12-09T22:56:55Z
+
+== Run 1 (48425531071) annotation
+Invalid workflow file: .github/workflows/ci.yml#L1 (Line: 4, Col: 9): Unexpected value '', (Line: 5, Col: 12): Unexpected value 'ubuntu-latest', (Line: 7, Col: 3): A sequence was not expected
+
+== Run 2 (48425680157) failed log
+build	Build with Gradle	﻿2026-12-09T22:58:03.1071060Z ##[group]Run ./gradlew bootJar
+build	Build with Gradle	2026-12-09T22:58:03.1071726Z ./gradlew bootJar
+build	Build with Gradle	2026-12-09T22:58:03.1124335Z shell: /usr/bin/bash -e {0}
+build	Build with Gradle	2026-12-09T22:58:03.1124843Z env:
+build	Build with Gradle	2026-12-09T22:58:03.1125427Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build with Gradle	2026-12-09T22:58:03.1126362Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build with Gradle	2026-12-09T22:58:03.1127099Z ##[endgroup]
+build	Build with Gradle	2026-12-09T22:58:03.1240362Z /home/runner/work/_temp/5e9d59c1-574e-46ab-8d5b-ac5bc432caba.sh: line 1: ./gradlew: No such file or directory
+build	Build with Gradle	2026-12-09T22:58:03.1247980Z ##[error]Process completed with exit code 127.
+
+== Run 4 (48426044982) failed log
+build	Build with Gradle	﻿2026-12-09T23:00:12.6443211Z ##[group]Run ./gradlew bootJar
+build	Build with Gradle	2026-12-09T23:00:12.6444781Z ^[[36;1m./gradlew bootJar^[[0m
+build	Build with Gradle	2026-12-09T23:00:12.6505257Z shell: /usr/bin/bash -e {0}
+build	Build with Gradle	2026-12-09T23:00:12.6507022Z env:
+build	Build with Gradle	2026-12-09T23:00:12.6509222Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build with Gradle	2026-12-09T23:00:12.6512391Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build	Build with Gradle	2026-12-09T23:00:12.6514084Z ##[endgroup]
+build	Build with Gradle	2026-12-09T23:00:12.6643249Z /home/runner/work/_temp/57927fd4-8fba-4617-a699-e7ac29265cd9.sh: line 1: ./gradlew: Permission denied
+build	Build with Gradle	2026-12-09T23:00:12.6657812Z ##[error]Process completed with exit code 126.
+
+== Run 5 (48426217101) build log
+build	Build with Gradle	2026-12-09T23:01:32.1489838Z > Task :bootJar
+build	Build with Gradle	2026-12-09T23:01:32.1490125Z 
+build	Build with Gradle	2026-12-09T23:01:32.1499170Z BUILD SUCCESSFUL in 24s
+build	Build with Gradle	2026-12-09T23:01:32.1499528Z 4 actionable tasks: 4 executed
+build	Build with Gradle	2026-12-09T23:01:32.1500346Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.3/userguide/configuration_cache_enabling.html
+build	Show built jar	2026-12-09T23:01:32.5222181Z ^[[36;1mls -l build/libs^[[0m
+build	Show built jar	2026-12-09T23:01:32.5337542Z total 19700
+build	Show built jar	2026-12-09T23:01:32.5337944Z -rw-r--r-- 1 runner runner 20171352 Dec  9 23:01 cart-service-0.0.1-SNAPSHOT.jar
+
+== Lab (Ubuntu 24.04)
+root@rikkei-lab:/quickbite-project# cat /etc/os-release | head -2
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+(exit 0)
+root@rikkei-lab:/quickbite-project# ls -l gradlew
+-rw-r--r--. 1 root root 8656 Dec  9 23:02 gradlew
+(exit 0)
+root@rikkei-lab:/quickbite-project# ./gradlew bootJar
+bash: line 1: ./gradlew: Permission denied
+(exit 126)
+root@rikkei-lab:/quickbite-project# chmod +x ./gradlew && ./gradlew bootJar -q && ls -l build/libs
+total 19700
+-rw-r--r--. 1 root root 20171642 Dec  9 23:02 cart-service-0.0.1-SNAPSHOT.jar
+(exit 0)
