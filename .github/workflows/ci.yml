@@ -3,6 +3,10 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        # gradlew lives in the service folder, not at the repo root
+        working-directory: ex01/cart-service
     steps:
       - uses: actions/checkout@v4
       - name: Setup Java
